@@ -1,0 +1,217 @@
+:root {
+  --bg-a: #041107;
+  --bg-b: #0e2a17;
+  --panel: rgba(2, 18, 10, 0.88);
+  --line: #3eff7e;
+  --text: #d6ffd9;
+  --muted: #8ec79a;
+  --tg-bg: transparent;
+  --tg-text: var(--text);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(18, 88, 40, 0.45), transparent 35%),
+    radial-gradient(circle at 88% 4%, rgba(28, 112, 51, 0.3), transparent 30%),
+    linear-gradient(160deg, var(--bg-a), var(--bg-b));
+  color: var(--tg-text);
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px 40px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(26, 74, 42, 0.05) 0px,
+    rgba(26, 74, 42, 0.05) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+.app-shell {
+  width: min(980px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.headline h1 {
+  margin: 4px 0 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 86%, var(--tg-bg) 14%);
+  box-shadow: 0 0 0.8rem rgba(64, 255, 122, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.money-panel {
+  text-align: center;
+}
+
+.label {
+  margin: 0;
+  color: var(--muted);
+}
+
+.money-value {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+
+.hack-btn,
+.buy-btn,
+.secondary-btn {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: rgba(30, 120, 65, 0.18);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.hack-btn {
+  font-size: 1.2rem;
+  padding: 14px 34px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hack-btn:hover,
+.buy-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0.9rem rgba(78, 255, 129, 0.4);
+  background: rgba(48, 149, 84, 0.26);
+}
+
+.hack-btn:active,
+.buy-btn:active,
+.secondary-btn:active {
+  transform: translateY(0);
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.panel-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.subtle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  border: 1px solid rgba(62, 255, 126, 0.4);
+  background: rgba(6, 43, 23, 0.5);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.row-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.achievement-row {
+  justify-content: flex-start;
+}
+
+.secondary-btn {
+  margin-top: 12px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(3, 28, 14, 0.94);
+  color: var(--text);
+  padding: 8px 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px 8px 30px;
+  }
+
+  .panel {
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
